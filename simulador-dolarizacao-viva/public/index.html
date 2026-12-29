@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Teste sua estratégia de dolarização em um laboratório virtual antes de investir em anúncios.">
+  <title>Simulador de Dolarização Autônoma</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">DOLARIZA<span>LAB</span></a><span class="top-note">LABORATÓRIO VIRTUAL · 30 DIAS</span></header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">ESTRATÉGIA ANTES DO INVESTIMENTO</p>
+      <h1>Dolarize seu serviço.<br><em>Teste antes de apostar.</em></h1>
+      <p class="hero-copy">Simule preço, mercado, aquisição e risco em um laboratório virtual. Sem promessas de resultado. Sem gastar em anúncios para começar.</p>
+    </section>
+    <section id="form-section" class="panel">
+      <div class="section-heading"><div><p class="eyebrow">SEU CENÁRIO</p><h2>Monte seu diagnóstico</h2></div><span class="step">01 / 02</span></div>
+      <form id="strategy-form">
+        <div class="form-grid">
+          <label>1. Qual é seu serviço?
+            <select name="servico" required><option value="">Selecione</option><option value="web-design">Web design</option><option value="gestao-trafego">Gestão de tráfego</option><option value="edicao-video">Edição de vídeo</option><option value="social-media">Social media</option><option value="arquitetura">Arquitetura</option><option value="consultoria">Consultoria</option><option value="outro">Outro serviço</option></select>
+          </label>
+          <label>2. Quanto você cobra atualmente? (R$)<input name="preco_atual" type="number" min="0" step="50" placeholder="2000" required></label>
+          <label>3. Quantos clientes atende por mês?<input name="clientes_mensais" type="number" min="0" step="1" placeholder="8" required></label>
+          <label>4. Qual orçamento mensal poderia testar? (R$)<input name="budget_mensal" type="number" min="0" step="10" placeholder="300" required></label>
+          <label>5. Qual seu público-alvo no Brasil?
+            <select name="publico_target" required><option value="">Selecione</option><option value="pmes">Pequenas e médias empresas</option><option value="autonomos">Profissionais autônomos</option><option value="consumidor">Consumidor final</option><option value="empresas">Empresas de médio/grande porte</option><option value="outro">Outro</option></select>
+          </label>
+          <label>6. Já teve experiência com anúncios?
+            <select name="tem_experiencia" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select>
+          </label>
+          <label>7. Prefere atender brasileiros ou clientes estrangeiros?
+            <select name="preferencia_publico" required><option value="">Selecione</option><option value="brasileiros">Brasileiros</option><option value="gringos">Estrangeiros</option><option value="ambos">Ambos</option></select>
+          </label>
+          <label>8. Qual seu maior obstáculo hoje?
+            <select name="maior_obstaculo" required><option value="">Selecione</option><option value="preco">Preço / posicionamento</option><option value="idioma">Idioma</option><option value="clientes">Conseguir clientes</option><option value="portfolio">Portfólio / autoridade</option><option value="pagamento">Receber do exterior</option><option value="tempo">Tempo disponível</option></select>
+          </label>
+          <label>9. Qual seu maior medo ao dolarizar?
+            <select name="maior_medo" required><option value="">Selecione</option><option value="perder-budget">Perder dinheiro em anúncios</option><option value="nao-vender">Não conseguir vender</option><option value="idioma">Não conseguir se comunicar</option><option value="entrega">Não conseguir entregar</option><option value="pagamento">Problemas com pagamento / impostos</option></select>
+          </label>
+          <label class="risk-field">10. Quanto dinheiro você aguenta perder validando? (R$)
+            <select name="risco_aguenta" id="risk-level" required><option value="">Selecione seu perfil</option><option value="conservador">Conservador — até R$ 200</option><option value="moderado">Moderado — R$ 201 a R$ 500</option><option value="agressivo">Agressivo — acima de R$ 500</option></select>
+            <input name="risco_maximo" type="number" min="0" step="10" placeholder="Informe o limite exato em R$" required>
+            <small>Este é seu limite máximo de perda. O simulador nunca deve recomendar ultrapassá-lo.</small>
+          </label>
+        </div>
+        <div class="form-footer"><p>Seus dados serão usados para calcular cenários, não para garantir resultados.</p><button class="primary" type="submit">SIMULAR MINHA ESTRATÉGIA <span>↗</span></button></div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="dashboard-head"><div><p class="eyebrow">SEU LABORATÓRIO</p><h2>Simulação personalizada</h2><p>Explore os seis módulos e altere as premissas em tempo real.</p></div><button id="new-simulation" class="secondary">Editar respostas</button></div>
+      <div id="summary" class="summary"></div>
+      <div id="cards" class="cards-grid"></div>
+      <section class="recommendation panel"><p class="eyebrow">RECOMENDAÇÃO ESTRATÉGICA</p><h3>Plano sugerido para seu cenário</h3><pre id="recommendation"></pre></section>
+      <p class="disclaimer">As projeções são estimativas baseadas nas premissas exibidas, não previsões nem garantia de receita. Confirme custos, tributos, câmbio e regras do país de destino antes de investir.</p>
+    </section>
+  </main>
+  <dialog id="card-dialog"><div class="dialog-head"><div><p class="eyebrow">MÓDULO DO LABORATÓRIO</p><h2 id="dialog-title"></h2></div><button id="close-dialog" class="close" aria-label="Fechar">×</button></div><div id="dialog-content"></div></dialog>
+  <footer> DOLARIZALAB <span>Simulação responsável. Decisão informada.</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
