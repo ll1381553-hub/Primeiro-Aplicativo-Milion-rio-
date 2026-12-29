@@ -67,7 +67,7 @@ function wireSimulator(id) {
   const slider=document.querySelector("#price-slider");
   if (slider) {
     const update=()=>{
-      const usd=Number(slider.value), fx=5.5, gross=usd*fx, tax=gross*.15, delivery=gross*.2, net=gross-tax-delivery;
+      const usd=Number(slider.value), assumptions=currentSimulation.simulacoes.selectedPrice.assumptions, fx=assumptions.exchangeRate, gross=usd*fx, tax=gross*assumptions.taxRate, delivery=gross*assumptions.deliveryCostRate, net=gross-tax-delivery;
       document.querySelector("#price-label").textContent="US$ "+usd.toLocaleString("pt-BR");
       document.querySelector("#price-values").innerHTML=[
         ["Preço em reais",money(gross)],["Após imposto",money(gross-tax)],["Contribuição estimada",money(net)],["Margem estimada","65%"],["Pior perda de teste",money(-Math.min(currentSimulation.respostas.risco_maximo,currentSimulation.respostas.budget_mensal))]
