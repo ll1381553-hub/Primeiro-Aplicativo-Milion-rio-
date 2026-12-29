@@ -22,11 +22,11 @@ function simulatePrice(input = {}) {
   const monthlyRevenue = contribution * targetClients;
   const safeBudget = Math.min(budget, riskMax || budget);
   const dailyBudget = safeBudget / 30;
+  const churnRate = clamp(input.churnRate ?? 0.05, 0, 0.5);
   const dailyContribution = (monthlyRevenue * (1 - churnRate)) / 30;
   const breakEvenDays = dailyContribution > 0
     ? Math.ceil(safeBudget / dailyContribution)
     : null;
-  const churnRate = clamp(input.churnRate ?? 0.05, 0, 0.5);
   const retainedClients = targetClients * (1 - churnRate);
   const worstCase = -safeBudget;
   const suggestedPriceUsd = clamp(priceUsd, 600, 1400);
